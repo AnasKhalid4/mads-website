@@ -1,0 +1,23 @@
+{
+  "name": "mads-home",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node artwork/covers.mjs && next build --webpack",
+    "check": "tsc --noEmit",
+    "start:local": "next dev --webpack"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "latest",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19"
+  }
+}

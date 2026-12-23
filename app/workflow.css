@@ -1,0 +1,113 @@
+.hero{
+  --side:clamp(28px,5.6vw,148px);
+  display:grid;
+  grid-template-columns:45% 55%;
+  grid-template-rows:1fr;
+  align-items:center;
+  padding:clamp(76px,6.2vw,128px) var(--side) clamp(42px,4vw,100px);
+  background:var(--paper);
+  color:var(--ink);
+  min-height:max(565px,100svh);
+  position:relative;
+  overflow:clip;
+}
+.headline{position:relative;z-index:1;width:max-content;max-width:105%}
+.headline h1{
+  font:450 clamp(3.2rem,6.05vw,9.4rem)/.99 var(--display),sans-serif;
+  letter-spacing:-.061em;
+  margin:0 0 .32em -.045em;
+}
+.headline h1 span{display:inline;color:var(--signal)}
+.headline p{
+  font-size:clamp(1.125rem,1.42vw,2rem);
+  max-width:38ch;text-wrap:balance;
+  line-height:1.47;
+  letter-spacing:-.015em;
+  color:var(--muted);
+}
+.hero-contact{margin-top:clamp(26px,2.5vw,64px);display:flex;align-items:center;gap:clamp(24px,2.2vw,54px)}
+.hero-contact a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;font-size:clamp(1rem,1.1vw,1.6rem);font-weight:500;letter-spacing:-.02em}
+.hero-contact a:first-child{color:white;background:var(--ink);padding:.8em 1.52em;border-radius:5px;transition:background .28s}
+.hero-contact a:first-child:is(:hover,:focus-visible){background:var(--violet)}
+.hero-contact a:first-child:focus-visible{outline-color:var(--violet)}
+.hero-contact a:last-child{position:relative;transition:color .25s}
+.hero-contact a:last-child:after{content:'';height:1px;background:currentColor;position:absolute;bottom:16%;width:100%;transform-origin:left;transform:scaleX(0);transition:transform .3s var(--smooth)}
+.hero-contact a:last-child:is(:hover,:focus-visible){color:var(--violet)}
+.hero-contact a:last-child:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.sculpture{display:grid;place-items:center;margin-inline:-1% -4%;position:relative;user-select:none}
+
+.art-toggle{
+  position:absolute;right:4%;bottom:1%;display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;background:transparent;color:var(--muted);
+  transition:background .3s,opacity .25s;
+}
+.art-toggle svg{width:17px}
+.art-toggle:is(:hover,:focus-visible){color:var(--ink);background:#24133d0c}
+@media(hover:hover){
+  .sculpture:not(:hover) .art-toggle[aria-label="Pause animation"]:not(:focus-visible){opacity:0}
+}
+.signoff .intro-replay{color:inherit;min-height:44px}
+.signoff .intro-replay:hover{color:var(--lilac)}
+@media(max-width:1100px){
+ .hero{--side:4vw}
+ .headline p{max-width:33ch}
+}
+@media(min-width:768px) and (max-width:920px){
+ .headline h1{font-size:5.7vw}
+ .headline p{max-width:32ch;font-size:1.05rem}
+}
+@media(max-width:767px){
+ .hero{
+   --side:clamp(19px,5.6vw,40px);
+   padding:clamp(96px,13.5svh,150px) var(--side) max(24px,env(safe-area-inset-bottom));
+   grid-template-columns:100%;grid-template-rows:auto 1fr;
+   min-height:100svh;row-gap:clamp(20px,3vh,45px);
+ }
+ .headline{max-width:100%}
+ .headline h1{font-size:clamp(2.125rem,12.1vw,4.73rem);line-height:1.04;margin-bottom:.4em}
+ .headline p{font-size:clamp(1rem,4.18vw,1.22rem);line-height:1.45;max-width:42ch;text-wrap:pretty}
+ .hero-contact{margin-top:23px;gap:24px}
+ .hero-contact a{font-size:1rem;min-height:44px}
+ .hero-contact a:first-child{padding:.62em 1.21em}
+ .sculpture{margin-inline:-5%}
+ .art-toggle{right:1%;bottom:0}
+}
+@media(max-width:365px){
+ .hero{--side:16px;padding-top:82px;row-gap:12px}
+ .hero-contact{gap:19px}
+ .hero-contact a{font-size:.94rem}
+}
+@media(prefers-reduced-motion:reduce),(prefers-reduced-data:reduce),(scripting:none){
+ .intro-replay,.art-toggle{display:none}
+}
+.hero-contact a:first-child{border-radius:3px}
+.mast .brand .emblem{fill:var(--signal)}
+.mast.on-night .brand .emblem,.entrance .emblem,.brand .emblem{fill:#ff6936}
+@media(max-width:767px){
+ .sculpture{margin-inline:-4%;align-self:center}
+ .hero{padding-top:clamp(94px,13.5svh,138px);grid-template-rows:auto 1fr;align-content:start}
+ .hero-contact a{font-size:1rem}
+ .art-toggle{bottom:-14px}
+}
+@media(max-width:365px){
+ .hero{padding-top:84px}
+ .hero-contact{gap:15px}
+ .hero-contact a{font-size:.94rem}
+}
+/* The original folded ribbon stays on the home page. */
+.home-hero{grid-template-columns:48% 52%}
+.home-hero h1{font-size:clamp(3.2rem,5.52vw,9rem);line-height:1.015}
+.home-hero .headline h1 span{display:block;color:var(--violet-ink)}
+.home-hero .sculpture{margin-inline:-3% -7%}
+.ribbon{width:100%;max-height:77svh;overflow:visible}
+.ribbon stop{transition:stop-color 1.6s cubic-bezier(.59,0,.32,1)}
+.foundation{overflow:hidden}
+@media(min-width:768px) and (max-width:920px){
+ .home-hero h1{font-size:5.7vw}
+}
+@media(max-width:767px){
+ .home-hero{grid-template-columns:100%}
+ .home-hero h1{font-size:clamp(2.125rem,10.75vw,4.73rem);line-height:1.04}
+ .home-hero .sculpture{margin-inline:-5%}
+ .ribbon{height:clamp(250px,47svh,530px);max-height:90vw}
+}

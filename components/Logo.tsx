@@ -1,0 +1,26 @@
+// The mark is made of three paths so it can assemble independently of the lettering.
+export function Mark(){
+  return <g className="emblem">
+    <path d="M67 25 108 0 225 72 340 0 380 25 225 123Z"/>
+    <path d="M0 67 55 33 225 146 392 33 444 67V239L400 266V83L225 194 45 83V271L0 298Z"/>
+    <path d="M65 116 225 215 380 116V271L336 298V191L225 264 108 191V239L65 266Z"/>
+  </g>
+}
+
+export function Lettering(){
+  return <g className="letters" fillRule="evenodd">
+    <path d="M492 232V98C492 68 526 57 545 75L601 128 657 75C676 57 710 68 710 98V232H664V132L601 190 538 132V232Z"/>
+    <path d="M720 232V219Q720 212 725 204L798 83Q807 68 825 68H837Q855 68 864 83L937 204Q942 212 942 219V232H898L831 121 764 232ZM792 232 831 168 870 232Z"/>
+    <path d="M952 68H1092Q1105 68 1114 77L1136 99Q1145 108 1145 121V179Q1145 192 1136 201L1114 223Q1105 232 1092 232H952ZM997 110V190H1082L1100 172V128L1082 110Z"/>
+    <path d="M1150 232 1192 190H1294L1306 178 1297 169H1195Q1185 169 1179 163L1162 146Q1156 140 1156 130V114Q1156 103 1163 96L1183 76Q1191 68 1203 68H1352L1311 109H1216L1204 121 1211 128H1312Q1321 128 1328 135L1342 149Q1350 157 1350 167V185Q1350 195 1343 202L1321 224Q1313 232 1300 232Z"/>
+  </g>
+}
+
+export default function Logo(){
+  return <svg viewBox="0 0 1352 298" fill="currentColor" aria-hidden="true"><Mark/><Lettering/></svg>
+}
+
+export function Entrance(){
+  return <div className="entrance" aria-hidden="true"><Logo/></div>
+}
+

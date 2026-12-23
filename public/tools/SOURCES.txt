@@ -1,0 +1,10 @@
+The marks in this directory identify tools used in the examples. Each mark belongs to its respective owner.
+
+AutoGen — Microsoft AutoGen, python/docs/src/_static/images/logo/logo.svg
+https://github.com/microsoft/autogen
+Claude, Gemini, OpenAI, Model Context Protocol — Lobe Icons (MIT, see LOBE-LICENSE.txt)
+https://github.com/lobehub/lobe-icons/tree/master/packages/static-svg/icons
+Earth Engine, Pipecat, TanStack Query — Simple Icons (CC0)
+https://github.com/simple-icons/simple-icons
+Other marks — SVG Logos collection
+https://github.com/gilbarbara/logos/tree/main/logos

@@ -1,0 +1,191 @@
+/* The workflow sits directly on the case-study paper. The lines have
+   normalized coordinates, with native buttons above for full keyboard use. */
+.case-flow{padding-block:var(--block);position:relative}
+.flow-heading{display:flex;justify-content:space-between;align-items:baseline;gap:1.4rem 4rem}
+.flow-heading h2{max-width:22ch;text-wrap:balance}
+.flow-heading h2 span{color:var(--signal)}
+.flow-heading p{text-wrap:balance;color:var(--muted);font-size:clamp(1rem,1.23vw,1.35rem);letter-spacing:-.015em;line-height:1.45}
+.flow-map{position:relative;margin-block:clamp(38px,5vw,92px) clamp(48px,5vw,95px)}
+.flow-drawing{position:relative;width:100%;aspect-ratio:1200/458;container-type:inline-size}
+.flow-lines{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.flow-lines.vertical{display:none}
+.wire{--pulse:var(--signal);--start:0s}
+.track{stroke:#b8b3ac;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.path-tool{--start:1.35s}
+.path-tool .track{stroke-dasharray:4 5;stroke-width:1.35}
+.path-prepare{--start:.94s}
+.path-model{--start:2.6s}
+.path-outcome{--start:3.58s}
+.wire.taken .track{stroke:var(--signal);stroke-width:2}
+.wire.standby .track{stroke:#c3beb7;stroke-dasharray:4 5}
+.charge,.particle{stroke:var(--pulse);stroke-linecap:round;opacity:0;stroke-dasharray:33 115;stroke-width:2.8}
+.particle{stroke-dasharray:.02 140;stroke-width:7}
+.station{
+  --text-size:clamp(.95rem,1.52cqw,1.4rem);
+  --sub-size:clamp(.8rem,1.18cqw,1.1rem);
+  position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;
+  display:flex;align-items:center;justify-content:center;text-align:left;
+  min-width:0;padding:0;color:var(--ink);line-height:1.2;outline-offset:6px
+}
+.station:focus-visible{outline:2px solid var(--plum)}
+.node-art{flex:none;display:grid;place-items:center;color:#272520}
+.flow-icon{width:2.68cqw;height:2.68cqw;display:block}
+.node-copy{display:block;min-width:0}
+.node-copy strong{display:block;font:500 var(--text-size)/1.13 var(--display);letter-spacing:-.043em}
+.node-copy>span{display:flex;gap:.4em;align-items:center;margin-top:.35em;font:400 var(--sub-size)/1.2 var(--text);color:var(--muted);letter-spacing:-.012em}
+.step-input,.step-outcome,.step-tool,.step-prepare .node-art,.step-review .node-art{
+  --border:#d9d6cf;
+  background:linear-gradient(#fff,#fdfcf9);
+  border:1px solid var(--border);border-radius:1.08cqw;
+  box-shadow:inset 0 0 0 2px #fff,0 2px #e7e3dc,0 3px 3px #3d210b0a,0 9px 18px -10px #39220a24
+}
+.step-input,.step-outcome,.step-tool{
+  width:16.66%;min-height:6.65cqw;justify-content:flex-start;gap:1.02cqw;padding:1.07cqw 1.22cqw
+}
+.step-tool{width:17.6%}
+.station:where(:not(.step-model))::before,.step-prepare:after,.step-review:after{
+  content:'';position:absolute;background:#fdfcf9;border:1.5px solid #918c80;border-radius:50%;width:.74cqw;height:.74cqw;
+  min-width:7px;min-height:7px;top:50%;left:100%;translate:-50% -50%
+}
+.step-outcome::before,.step-prepare:before,.step-review:before{left:0}
+.step-tool::before{top:0;left:50%}
+.step-outcome.taken{--border:#e85b2d;background:#fff4ec;color:var(--plum);box-shadow:0 2px #ffc3a6,0 9px 20px -12px #ce420a62}
+.step-outcome.taken .node-art,.step-outcome.taken .node-copy>span{color:var(--plum)}
+.step-outcome.taken:before{background:var(--signal);border-color:var(--paper);box-shadow:0 0 0 1px var(--signal)}
+.path-check{position:absolute;right:-.46cqw;top:-.52cqw;width:1.8cqw;fill:#cf3e10;box-shadow:0 0 0 2px var(--paper);border-radius:50%}
+.step-prepare,.step-review{width:6.4%;aspect-ratio:1;border-radius:1.3cqw}
+.step-prepare .node-art,.step-review .node-art{width:100%;height:100%;border-radius:inherit}
+:is(.step-prepare,.step-review) .flow-icon{width:3.2cqw;height:3.2cqw}
+:is(.step-prepare,.step-review,.step-model) .node-copy{
+  position:absolute;left:50%;translate:-50% 0;top:calc(100% + 1.23cqw);width:17cqw;text-align:center
+}
+:is(.step-prepare,.step-review,.step-model) .node-copy>span{justify-content:center}
+.step-model{width:17.5%;aspect-ratio:240/224}
+.flow-core{width:100%;height:auto;overflow:visible;position:relative;filter:drop-shadow(0 .95cqw .55cqw #7e2d041f)}
+.layer-middle{transform:translateY(36px)}
+.layer-lower{transform:translateY(72px)}
+.step-model .node-copy{top:calc(100% + .65cqw);width:15cqw}
+.step-model .node-copy strong{font-size:clamp(1.2rem,2cqw,1.85rem);letter-spacing:-.052em}
+.step-model .node-copy>span{color:var(--plum);font-size:clamp(.9rem,1.31cqw,1.2rem);font-weight:500}
+.step-model .flow-icon{width:1.26em;height:1.26em}
+.station:is(:hover,:focus-visible,[aria-expanded=true]){z-index:2;color:var(--plum)}
+.station:is(:hover,:focus-visible,[aria-expanded=true]),.station:is(:hover,:focus-visible,[aria-expanded=true]) .node-art{--border:#eb6732}
+.station:is(:hover,:focus-visible,[aria-expanded=true]) .node-art{color:var(--plum)}
+.flow-decision{display:grid;grid-template-columns:1.22fr 1fr;gap:7%;align-items:start;border-top:1px solid var(--line);padding-top:clamp(36px,4.5vw,90px)}
+.flow-decision h3{font-size:clamp(2.15rem,3.28vw,4.5rem);max-width:19ch;text-wrap:balance}
+.flow-decision [role=group]{display:flex;gap:2rem;border-bottom:1px solid var(--line)}
+.flow-decision button{display:block;min-height:44px;padding-bottom:.66em;font-size:var(--type);font-weight:500;color:var(--muted);position:relative}
+.flow-decision button:after{content:'';position:absolute;left:0;right:0;height:2px;background:var(--signal);bottom:-1px;scale:0 1}
+.flow-decision button:is([aria-pressed=true],:hover){color:var(--plum)}
+.flow-decision button[aria-pressed=true]:after{scale:1}
+.decision-copy{display:grid;margin-top:1.3em}
+.decision-copy p{grid-area:1/1;color:var(--muted);font-size:var(--type);line-height:1.47;letter-spacing:-.014em;max-width:49ch}
+.decision-copy p[aria-hidden=true]{visibility:hidden}
+.decision-copy b{display:none}
+
+#flow-detail{position:relative;display:contents}
+.step-detail{
+  position:absolute;z-index:4;max-width:100%;width:350px;max-height:calc(100svh - 100px);overflow-y:auto;overscroll-behavior:contain;
+  padding:21px 22px;border-radius:13px;background:#fff;color:var(--ink);
+  border:1px solid #dedbd5;box-shadow:0 12px 46px -10px #371e0b35,0 2px 5px #2614070b;
+  font-size:.97rem;line-height:1.42;letter-spacing:-.014em
+}
+.detail-title{display:flex;align-items:center;gap:12px}
+.detail-title .flow-icon{width:31px;height:31px}
+.detail-title strong{display:block;font:500 1.25rem/1.1 var(--display);letter-spacing:-.035em}
+.detail-title span{color:var(--muted);font-size:.87rem}
+.detail-title button{margin:-10px -10px -10px auto;width:44px;height:44px;display:grid;place-items:center}
+.detail-title button:hover{color:var(--plum)}
+.detail-title button svg{width:20px;height:20px}
+.step-detail p{margin:1em 0}
+.step-detail dl{border-top:1px solid var(--line);padding-top:.6em}
+.step-detail dl div{display:grid;grid-template-columns:62px 1fr;align-items:baseline;margin-top:.3em}
+.step-detail dt{font:400 .79rem/1.25 var(--mono);text-transform:uppercase;color:var(--plum)}
+.step-detail dd{font-weight:500;overflow-wrap:anywhere}
+
+@media(min-width:901px) and (max-width:1070px){
+ .step-tool,.step-outcome,.step-input{gap:.72cqw;padding-inline:1cqw}
+ .flow-icon{width:2.35cqw;height:2.35cqw}
+ .station{--text-size:1.65cqw;--sub-size:1.44cqw}
+ .step-model .node-copy{width:16.3cqw}
+ .step-model .node-copy strong{font-size:2.1cqw}
+}
+@media(max-width:900px){
+ .flow-drawing{aspect-ratio:360/720;max-width:438px;margin:auto}
+ .flow-heading{flex-direction:column;align-items:flex-start;gap:14px}
+ .flow-heading h2{max-width:none}
+ .flow-map{margin-block:24px 35px}
+ .flow-lines.vertical{display:block}
+ .flow-lines.horizontal{display:none}
+ .station{left:var(--nx);top:var(--ny);--text-size:clamp(.92rem,4.48cqw,1.12rem);--sub-size:clamp(.78rem,3.66cqw,.94rem)}
+ .step-input,.step-outcome,.step-tool,.step-prepare,.step-review{
+   width:46.6%;min-height:26.6cqw;flex-direction:column;justify-content:center;text-align:center;
+   padding:1.6cqw;gap:1.9cqw;border-radius:3.2cqw
+ }
+ .node-copy>span{justify-content:center;margin-top:.26em}
+ .flow-icon{width:7.1cqw;height:7.1cqw}
+ .station:where(:not(.step-model))::before,.step-prepare:after,.step-review:after{width:2.05cqw;height:2.05cqw}
+ .step-input:not(.step-model)::before,.step-prepare:after,.step-review:after{left:50%;top:100%}
+ .step-prepare:not(.step-model)::before,.step-review:not(.step-model)::before,.step-outcome::before{left:50%;top:0}
+ .step-model{width:39%}
+ .step-model .node-copy{width:49cqw;top:99%;background:var(--paper);padding:1.9cqw 0}
+ .step-model .node-copy strong{font-size:clamp(1.13rem,5.54cqw,1.5rem)}
+ .step-model .node-copy>span{font-size:clamp(.83rem,4.1cqw,1rem)}
+ .step-prepare,.step-review{width:59%;min-height:17.6cqw;aspect-ratio:auto;flex-direction:row;gap:3.1cqw;text-align:left}
+ .step-prepare .node-art,.step-review .node-art{width:auto;height:auto;background:none;border:0;box-shadow:none}
+ :is(.step-prepare,.step-review) .flow-icon{width:8.2cqw;height:8.2cqw}
+ :is(.step-prepare,.step-review) .node-copy{width:auto;position:static;translate:none;text-align:left}
+ :is(.step-prepare,.step-review) .node-copy>span{justify-content:flex-start}
+ .step-prepare,.step-review{background:#fff;border:1px solid #d9d6cf;box-shadow:0 2px #eae7e1,0 7px 18px -11px #37220e2e}
+ .step-tool{width:14%;min-width:44px;min-height:44px;justify-content:center;padding:0;aspect-ratio:1;border-radius:50%}
+ .step-tool .node-copy{position:absolute;width:24cqw;left:50%;translate:-50%;top:calc(100% + 2.6cqw);text-wrap:balance}
+ .step-tool .node-copy strong{font-size:clamp(.85rem,4.1cqw,1.06rem)}
+ .step-tool::before{top:50%;left:100%}
+ .step-tool+.step-tool::before{left:0}
+ .path-check{width:5.2cqw;right:-1cqw;top:-1cqw}
+ [data-sources="3"] .step-input{width:31.1%;--text-size:clamp(.79rem,4.1cqw,1.04rem)}
+ .flow-decision{grid-template-columns:1fr;gap:25px}
+ .flow-decision h3{font-size:clamp(1.8rem,7.5vw,2.5rem);max-width:26ch}
+}
+@media(scripting:none){
+ .station{cursor:default}
+ .flow-heading p,.flow-decision [role=group]{display:none}
+ .decision-copy p[aria-hidden]{grid-area:auto;visibility:visible;margin:0 0 1em}
+ .decision-copy b{display:inline}
+}
+@media(prefers-reduced-motion:no-preference){
+ .station,.node-art,.flow-decision button,.flow-decision button:after{transition:color .2s,border-color .28s,box-shadow .28s,scale .44s var(--smooth)}
+ .flow-core g{transition:translate .65s var(--smooth)}
+ .station:is(:hover,:focus-visible,[aria-expanded=true]) .layer-upper{translate:0 -12px}
+ .station:is(:hover,:focus-visible,[aria-expanded=true]) .layer-middle{translate:0 -5px}
+ .station:is(:hover,:focus-visible,[aria-expanded=true]) .layer-lower{translate:0 7px}
+ .station:is(:hover,:focus-visible,[aria-expanded=true]):not(.step-model){scale:1.04}
+ .flow-map[data-running] .wire:not(.standby) :is(.charge,.particle){animation:flow-pass 1.05s var(--start) cubic-bezier(.38,0,.6,1) both}
+ .flow-map[data-running] .wire:not(.standby) .particle{animation-name:flow-bead}
+ .flow-map[data-running] .layer-upper{animation:lift-plate 1.45s 1.75s var(--smooth)}
+ .flow-map[data-running] .layer-middle{animation:lift-plate 1.45s 1.88s var(--smooth)}
+ .flow-map[data-running] .path-check{animation:stamp .46s var(--stamp,4.36s) var(--smooth) backwards}
+ .flow-map[data-choice] .wire.taken{--start:0s}
+ .flow-map[data-choice]{--stamp:.75s}
+ .flow-map[data-running] .flow-drawing:has(.step-input:is(:hover,:focus-visible)) .path-input .particle,
+ .flow-map[data-running] .flow-drawing:has(.step-prepare:is(:hover,:focus-visible)) .path-prepare .particle,
+ .flow-map[data-running] .flow-drawing:has(.step-model:is(:hover,:focus-visible)) .path-model .particle,
+ .flow-map[data-running] .flow-drawing:has(.step-tool:is(:hover,:focus-visible)) .path-tool .particle,
+ .flow-map[data-running] .flow-drawing:has(.step-review:is(:hover,:focus-visible)) .wire.taken .particle{animation:inspect-wire 1.1s ease-in-out 2}
+
+ .step-detail,.decision-copy p[aria-hidden=false]{animation:give-answer .35s var(--smooth)}
+ @keyframes flow-pass{
+   0%{opacity:0;stroke-dashoffset:33}
+   13%,81%{opacity:.7}
+   100%{opacity:0;stroke-dashoffset:-100}
+ }
+ @keyframes flow-bead{
+   0%{opacity:0;stroke-dashoffset:0}
+   8%,94%{opacity:1}
+   100%{opacity:0;stroke-dashoffset:-100}
+ }
+ @keyframes inspect-wire{from{opacity:1;stroke-dashoffset:0}to{opacity:1;stroke-dashoffset:-100}}
+ @keyframes lift-plate{0%,100%{translate:0}36%{translate:0 -12px}}
+ @keyframes stamp{from{opacity:.35;scale:.5}65%{scale:1.16}to{opacity:1;scale:1}}
+ @keyframes give-answer{from{opacity:.4;transform:translateY(6px)}}
+}

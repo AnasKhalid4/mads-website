@@ -1,0 +1,64 @@
+/* Entry motion is additive. There is no hidden pre-animation state. */
+.home-hero .headline h1 .headline-row:first-child{color:var(--ink)}
+@keyframes type-in{
+ from{translate:0 .24em;opacity:.6;clip-path:inset(-.1em -.09em 20%)}
+ to{translate:0 0;opacity:1;clip-path:inset(-.12em -.12em -.22em)}
+}
+@keyframes rise{
+ from{translate:0 16px;opacity:.24}
+ to{translate:0 0;opacity:1}
+}
+@keyframes come-closer{
+ from{opacity:.65;translate:0 10px;scale:.983}
+ to{opacity:1;translate:0 0;scale:1}
+}
+@keyframes open-print{
+ from{clip-path:inset(0 0 13% 0);opacity:.72}
+ to{clip-path:inset(0);opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root{--arrive:cubic-bezier(.21,.8,.25,1)}
+  /* Let the wordmark clear the hero on first visit. Repeat visits start immediately. */
+  html[data-intro=play] .home-hero{--lead-in:.88s}
+  .headline-row,.collection-head h1,.service-hero h1,.interior .title-line h1,.feature-opening h1{
+    animation:type-in .69s var(--arrive) var(--lead-in,0s) backwards
+  }
+  .home-hero .headline-row:last-child{animation-delay:calc(var(--lead-in,0s) + .095s)}
+  .headline p,.title-line>p,.feature-opening>div>p{
+    animation:come-closer .62s var(--arrive) calc(var(--lead-in,0s) + .13s) backwards
+  }
+  .hero-contact,.view-tools,.collection-head p,.service-hero p{
+    animation:come-closer .6s var(--arrive) calc(var(--lead-in,0s) + .2s) backwards
+  }
+  .sculpture,.case-sample,.study-art{animation:come-closer .86s var(--arrive) var(--lead-in,0s) backwards}
+
+  h2.arrived:not(.folio-info h2,.service-row h2),.project-story h3.arrived,.transfer-copy.arrived h3{
+    animation:type-in .72s var(--arrive) backwards
+  }
+  .transfer-copy.arrived p,.project-story h3.arrived+p,
+  .company-spread h2.arrived+p,.work-cta h2.arrived+div,
+  .case.arrived,.next-project.arrived,.process-band li.arrived,.company-faq .faq-item.arrived,
+  .stories>a.arrived,.editorial.arrived li,.tools.arrived li,.route-labels.arrived li{
+    animation:rise .65s var(--arrive) var(--offset,.06s) backwards
+  }
+  :is(.editorial,.process-band,.tools,.route-labels) li:nth-child(2),.stories a:nth-child(2){--offset:.12s}
+  :is(.editorial,.process-band,.tools,.route-labels) li:nth-child(3),.stories a:nth-child(3){--offset:.18s}
+  :is(.editorial,.process-band,.tools,.route-labels) li:nth-child(4){--offset:.24s}
+
+  .company-spread img.arrived,.feature img.arrived{
+    animation:open-print .74s var(--arrive) var(--offset,0s) backwards
+  }
+  .case-flow.arrived{animation:come-closer .72s var(--arrive) backwards}
+  /* A short underline follows the pointer on links; keyboard focus has its own outline. */
+  .foot-grid nav a{
+    background:linear-gradient(currentColor,currentColor) 100% calc(100% - 1px)/0 1px no-repeat;
+    transition:background-size .38s var(--arrive),color .23s
+  }
+  .foot-grid nav a:is(:hover,:focus-visible){
+    background-size:100% 1px;background-position-x:0
+  }
+  .next-project strong{transition:transform .65s var(--smooth)}
+  .next-project a:is(:hover,:focus-visible) strong{transform:translateX(-7px)}
+  .case-sample button:active,.hero-contact a:first-child:active,.action:active{scale:.98}
+}
+html[data-save-data] *,html[data-save-data] *::before,html[data-save-data] *::after{animation:none!important;transition:none!important}

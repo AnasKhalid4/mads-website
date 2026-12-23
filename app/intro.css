@@ -1,0 +1,32 @@
+.entrance{display:none}
+@media(prefers-reduced-motion:no-preference) and (scripting:enabled){
+  html[data-intro=play] .entrance{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:grid;
+    place-items:center;
+    background:var(--core);
+    color:var(--cloud);
+    pointer-events:none;
+    animation:lift 1.32s cubic-bezier(.73,0,.2,1) forwards;
+  }
+  .entrance svg{width:min(65vw,760px);overflow:visible}
+  .entrance .emblem{fill:var(--lilac)}
+  .entrance path{transform-box:fill-box;transform-origin:center;animation:assemble .46s var(--smooth) both}
+  .entrance .emblem path:nth-child(1){animation-delay:75ms}
+  .entrance .emblem path:nth-child(2){animation-delay:36ms}
+  .entrance .letters path{animation-name:print-letter;animation-delay:.13s}
+  .entrance .letters path:nth-child(2){animation-delay:.20s}
+  .entrance .letters path:nth-child(3){animation-delay:.27s}
+  .entrance .letters path:nth-child(4){animation-delay:.30s}
+  @keyframes assemble{from{opacity:0;transform:translate(-16%,43%)}to{opacity:1;transform:none}}
+  @keyframes print-letter{from{opacity:0;transform:translateX(-22%);clip-path:polygon(0 0,0 0,-35% 100%,0 100%)}to{opacity:1;transform:none;clip-path:polygon(0 0,140% 0,101% 100%,0 100%)}}
+  @keyframes lift{
+    0%,68%{transform:none;visibility:visible}
+    100%{transform:translate3d(0,-101%,0);visibility:hidden}
+  }
+  @media(max-width:640px){.entrance svg{width:81vw}}
+}
+@media(prefers-reduced-data:reduce){html[data-intro=play] .entrance{display:none}}
+
